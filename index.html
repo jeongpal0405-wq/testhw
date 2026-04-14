@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>한화투자증권 모닝미팅 AI 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fa;--white:#fff;--border:#e0e5ef;
+  --text:#1a2033;--muted:#6b7a99;--light:#eef1f8;
+  --orange:#e8721c;--orange-light:#fff3ec;--orange-mid:#f5a050;
+  --blue:#1e5fa8;--blue-light:#eaf1fb;
+  --green:#1a9e6e;--green-light:#e8f8f2;
+  --red:#c82828;--red-light:#fde8e8;
+  --purple:#6c4fc7;--purple-light:#f0ecfd;
+}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.page{display:none;min-height:100vh;flex-direction:column;animation:fadeUp .28s ease}
+.page.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LANDING ── */
+#landing{background:var(--white);align-items:stretch}
+.land-top{background:linear-gradient(135deg,#122040 0%,#1c3f7a 100%);padding:2.75rem 2rem 2.5rem;text-align:center;position:relative}
+.land-top::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:30px;background:var(--white);border-radius:30px 30px 0 0}
+.hw-badge{display:inline-block;background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:.3rem .9rem;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.05em;margin-bottom:1.5rem}
+.land-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.02em;margin-bottom:.5rem}
+.land-title span{color:#f5a050}
+.land-desc{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.7}
+.land-body{flex:1;padding:1.75rem 1.4rem 2.5rem;display:flex;flex-direction:column;gap:.85rem;max-width:420px;width:100%;margin:0 auto}
+.land-lbl{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.role-btn{background:var(--white);border:1.5px solid var(--border);border-radius:15px;padding:1.1rem 1.3rem;cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:.9rem;width:100%}
+.role-btn:hover{border-color:var(--orange);box-shadow:0 4px 18px rgba(232,114,28,.1);transform:translateY(-2px)}
+.role-btn.b-blue:hover{border-color:var(--blue);box-shadow:0 4px 18px rgba(30,95,168,.1)}
+.ri{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ri-o{background:var(--orange-light)}.ri-b{background:var(--blue-light)}
+.rb-text h3{font-size:.9rem;font-weight:700;margin-bottom:2px}
+.rb-text p{font-size:.74rem;color:var(--muted);line-height:1.4}
+.rb-arr{margin-left:auto;color:var(--muted);font-size:18px}
+
+/* ── LOGIN MODAL ── */
+#lmodal{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,15,28,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:1rem}
+#lmodal.open{display:flex}
+.lbox{background:var(--white);border-radius:20px;padding:2rem 1.75rem 1.75rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.18);animation:fadeUp .25s ease}
+.lbox h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.3rem}
+.lbox .lsub{font-size:.78rem;color:var(--muted);margin-bottom:1.5rem}
+.lrole-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;padding:.22rem .6rem;border-radius:20px;margin-bottom:1.2rem}
+.lt-wm{background:var(--orange-light);color:var(--orange)}
+.lt-admin{background:var(--blue-light);color:var(--blue)}
+.lg{margin-bottom:.85rem}
+.lg label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+.lg input{width:100%;background:#f8f9fc;border:1.5px solid var(--border);border-radius:9px;color:var(--text);padding:.6rem .75rem;font:inherit;font-size:.875rem;outline:none;transition:border-color .2s}
+.lg input:focus{border-color:var(--orange)}
+.lerr{font-size:.78rem;color:var(--red);background:var(--red-light);border-radius:8px;padding:.5rem .75rem;margin-bottom:.75rem;display:none}
+.lerr.show{display:block}
+.lbtn{width:100%;padding:.8rem;border:none;border-radius:11px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;color:#fff;transition:all .2s;margin-top:.25rem}
+.lbtn-o{background:linear-gradient(135deg,#e8721c,#c05a10)}
+.lbtn-b{background:linear-gradient(135deg,#1e5fa8,#14407a)}
+.lbtn:hover:not(:disabled){filter:brightness(1.08)}
+.lbtn:disabled{opacity:.5;cursor:not-allowed}
+.lcancel{width:100%;margin-top:.5rem;padding:.55rem;border:none;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer}
+.lhint{font-size:.7rem;color:var(--muted);margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--border);line-height:1.8}
+.lhint strong{color:var(--text)}
+
+/* ── APP BAR ── */
+.abar{background:var(--white);border-bottom:1px solid var(--border);padding:.7rem 1.1rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:20}
+.back-btn{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.back-btn:hover{border-color:var(--orange);color:var(--orange)}
+.binfo{flex:1}
+.binfo h1{font-size:.9rem;font-weight:700}
+.binfo p{font-size:.7rem;color:var(--muted);margin-top:1px}
+.bchip{font-size:.67rem;font-weight:700;padding:.22rem .55rem;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+.chip-o{background:var(--orange-light);color:var(--orange)}
+.chip-b{background:var(--blue-light);color:var(--blue)}
+.chip-g{background:var(--green-light);color:var(--green)}
+.lo-btn{font-size:.72rem;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:7px;padding:.22rem .55rem;cursor:pointer;transition:all .15s}
+.lo-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ── WM ── */
+#wm{background:var(--bg)}
+.wm-body{padding:1.1rem 1rem 3rem;max-width:660px;margin:0 auto;width:100%}
+.wm-date-hdr{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:flex-start;gap:.75rem}
+.wm-date-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.wm-date-sub{font-size:.75rem;color:var(--muted)}
+.no-data-box{background:var(--white);border:1.5px dashed var(--border);border-radius:16px;padding:2.5rem 1.5rem;text-align:center}
+.nd-icon{font-size:2.2rem;margin-bottom:.7rem;opacity:.35}
+.nd-title{font-size:.95rem;font-weight:700;margin-bottom:.45rem}
+.nd-desc{font-size:.8rem;color:var(--muted);line-height:1.7;max-width:280px;margin:0 auto}
+.nd-badge{display:inline-block;margin-top:1rem;font-size:.72rem;font-weight:700;padding:.3rem .75rem;border-radius:20px;background:var(--orange-light);color:var(--orange);border:1px solid #f5c49a}
+.analyst-card{background:var(--white);border:1px solid var(--border);border-radius:16px;margin-bottom:.85rem;overflow:hidden;transition:box-shadow .2s}
+.analyst-card:hover{box-shadow:0 3px 16px rgba(0,0,0,.07)}
+.ac-hdr{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+.ac-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+.av-0{background:#fce8d8;color:#c05a10}
+.av-1{background:#dceefb;color:#1558a0}
+.av-2{background:#e0f5ec;color:#157a52}
+.av-3{background:#ede8fd;color:#5539b8}
+.av-4{background:#fdf0e8;color:#c26a15}
+.ac-name h3{font-size:.875rem;font-weight:700;margin-bottom:1px}
+.ac-name p{font-size:.7rem;color:var(--muted)}
+.ac-tog{margin-left:auto;color:var(--muted);font-size:18px;transition:transform .2s;display:inline-block}
+.ac-body{padding:1rem 1.1rem 1.1rem;display:none}
+.ac-body.open{display:block}
+.blist{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.blist li{display:flex;gap:.6rem;align-items:flex-start;font-size:.855rem;line-height:1.65;color:#2a3550}
+.bdot{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:9px;font-weight:700}
+.bd-0{background:var(--orange-light);color:var(--orange)}
+.bd-1{background:var(--blue-light);color:var(--blue)}
+.bd-2{background:var(--green-light);color:var(--green)}
+.ac-foot{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.4rem}
+.ttag{font-size:.68rem;padding:.2rem .5rem;border-radius:20px;background:var(--light);color:var(--muted);font-weight:600}
+
+/* ── ADMIN ── */
+#admin{background:var(--bg)}
+.adm-body{padding:1.1rem 1rem 3rem;max-width:660px;margin:0 auto;width:100%}
+.atabs{display:flex;gap:.35rem;background:var(--white);border:1px solid var(--border);border-radius:11px;padding:.3rem;margin-bottom:1.1rem}
+.atab{flex:1;padding:.45rem .3rem;border-radius:7px;border:none;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;transition:all .18s;white-space:nowrap}
+.atab.active{background:var(--orange);color:#fff}
+.tpane{display:none}
+.tpane.active{display:block}
+.slbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:.45rem;margin-bottom:.75rem;margin-top:1.25rem}
+.slbl:first-child{margin-top:0}
+.sn{width:19px;height:19px;border-radius:5px;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+.sn-o{background:var(--orange)}.sn-b{background:var(--blue)}.sn-g{background:var(--green)}
+.ic{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:1rem 1.15rem;margin-bottom:.75rem}
+.fr{margin-bottom:.7rem}
+.fr:last-child{margin-bottom:0}
+.fr label{display:block;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+.fr input[type=text],.fr input[type=password],.fr select,.fr textarea{width:100%;background:#f8f9fc;border:1.5px solid var(--border);border-radius:9px;color:var(--text);padding:.55rem .7rem;font:inherit;font-size:.855rem;outline:none;transition:border-color .2s}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:var(--orange)}
+.fr textarea{min-height:80px;resize:vertical}
+.api-row{display:flex;gap:.5rem;align-items:flex-end}
+.api-row .fr{flex:1;margin-bottom:0}
+.test-btn{padding:.55rem .85rem;border:1.5px solid var(--border);border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s}
+.test-btn:hover{border-color:var(--blue);color:var(--blue)}
+.test-btn:disabled{opacity:.5;cursor:not-allowed}
+.api-st{display:flex;align-items:center;gap:.4rem;font-size:.75rem;margin-top:.4rem}
+.adot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-ok{background:var(--green)}.dot-fail{background:var(--red)}.dot-idle{background:var(--muted)}
+.uslot{border:1.5px dashed var(--border);border-radius:11px;padding:1.1rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:#fafbfd;margin-bottom:.5rem}
+.uslot:hover{border-color:var(--orange);background:var(--orange-light)}
+.uslot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uslot h4{font-size:.83rem;font-weight:700;margin-bottom:2px}
+.uslot p{font-size:.72rem;color:var(--muted)}
+.fpwrap{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+.fp{display:flex;align-items:center;gap:.6rem;background:var(--white);border:1px solid var(--border);border-radius:9px;padding:.45rem .7rem}
+.fp-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.fp-pdf{background:var(--red-light);color:var(--red)}.fp-au{background:var(--blue-light);color:var(--blue)}
+.fp-nm{flex:1;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-sz{font-size:.68rem;color:var(--muted)}
+.fp-del{width:20px;height:20px;border-radius:5px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.fp-del:hover{background:var(--red-light);color:var(--red)}
+.run-btn{width:100%;padding:.85rem;border:none;border-radius:12px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;background:linear-gradient(135deg,#e8721c,#c05a10);color:#fff;transition:all .2s}
+.run-btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.run-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.prog-wrap{margin-top:.75rem;display:none}
+.prog-wrap.show{display:block}
+.prog-lbl{font-size:.77rem;color:var(--muted);margin-bottom:.4rem}
+.prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-mid));border-radius:3px;transition:width .35s;width:0%}
+.run-msg{font-size:.8rem;margin-top:.55rem;display:none;line-height:1.6}
+.run-msg.ok{color:var(--green);display:block}
+.run-msg.err{color:var(--red);display:block}
+.save-btn{width:100%;padding:.75rem;border:none;border-radius:11px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;background:var(--blue);color:#fff;transition:all .2s}
+.save-btn:hover:not(:disabled){filter:brightness(1.08)}
+.save-btn:disabled{opacity:.5;cursor:not-allowed}
+.save-msg{font-size:.78rem;margin-top:.5rem;display:none}
+.save-msg.ok{color:var(--green);display:block}
+.save-msg.err{color:var(--red);display:block}
+</style>
+</head>
+<body>
+
+<!-- ═══ LANDING ═══ -->
+<div class="page active" id="landing">
+  <div class="land-top">
+    <div class="hw-badge">한화투자증권 리서치센터</div>
+    <h1 class="land-title">모닝미팅<br><span>AI 브리핑</span></h1>
+    <p class="land-desc">Daglo 전사 · 애널리스트별 핵심 3줄 요약</p>
+  </div>
+  <div class="land-body">
+    <div class="land-lbl">역할을 선택해 로그인</div>
+    <button class="role-btn" onclick="openLogin('wm')">
+      <div class="ri ri-o">📊</div>
+      <div class="rb-text"><h3>WM · Wholesale</h3><p>오늘의 애널리스트별 핵심 요약 열람</p></div>
+      <span class="rb-arr">›</span>
+    </button>
+    <button class="role-btn b-blue" onclick="openLogin('admin')">
+      <div class="ri ri-b">🔧</div>
+      <div class="rb-text"><h3>리서치 관리자</h3><p>녹음·리포트 업로드 및 요약 생성·배포</p></div>
+      <span class="rb-arr">›</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div id="lmodal">
+  <div class="lbox">
+    <h2 id="lm-title">로그인</h2>
+    <p class="lsub">사내 계정으로 접속하세요</p>
+    <div id="lm-tag"></div>
+    <div class="lg"><label>아이디 (사번)</label>
+      <input type="text" id="lm-id" placeholder="예) wm001" autocomplete="username"/></div>
+    <div class="lg"><label>비밀번호</label>
+      <input type="password" id="lm-pw" placeholder="비밀번호 입력" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div class="lerr" id="lm-err"></div>
+    <button class="lbtn" id="lm-btn" onclick="doLogin()">로그인</button>
+    <button class="lcancel" onclick="closeLogin()">취소</button>
+    <div class="lhint">
+      <strong>데모 계정</strong><br>
+      WM: <code>wm001</code> / <code>1234</code><br>
+      관리자: <code>admin001</code> / <code>admin1234</code>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WM VIEW ═══ -->
+<div class="page" id="wm">
+  <div class="abar">
+    <button class="back-btn" onclick="doLogout()">←</button>
+    <div class="binfo"><h1>모닝미팅 AI 브리핑</h1><p id="wm-ubar">WM · Wholesale</p></div>
+    <span class="bchip chip-o">열람 전용</span>
+    <button class="lo-btn" onclick="doLogout()">로그아웃</button>
+  </div>
+  <div class="wm-body">
+    <div class="wm-date-hdr">
+      <div style="font-size:1.2rem;margin-top:1px">📅</div>
+      <div>
+        <div class="wm-date-title" id="wm-date"></div>
+        <div class="wm-date-sub">리서치센터 모닝미팅</div>
+      </div>
+    </div>
+    <div id="wm-cards"></div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN VIEW ═══ -->
+<div class="page" id="admin">
+  <div class="abar">
+    <button class="back-btn" onclick="doLogout()">←</button>
+    <div class="binfo"><h1>리서치 관리자</h1><p id="adm-ubar">관리자</p></div>
+    <span class="bchip chip-b">관리자</span>
+    <button class="lo-btn" onclick="doLogout()">로그아웃</button>
+  </div>
+  <div class="adm-body">
+    <div class="atabs">
+      <button class="atab active" onclick="switchTab(this,'tab-upload')">📁 자료 업로드</button>
+      <button class="atab" onclick="switchTab(this,'tab-api')">🔑 API 설정</button>
+    </div>
+
+    <!-- 업로드 탭 -->
+    <div class="tpane active" id="tab-upload">
+      <div class="slbl"><span class="sn sn-o">1</span>미팅 기본 정보</div>
+      <div class="ic">
+        <div class="fr"><label>미팅 제목</label>
+          <input type="text" id="a-title" value="데일리 브리핑"/></div>
+        <div class="fr"><label>부서</label>
+          <select id="a-dept">
+            <option>기업분석팀</option><option>투자전략팀</option>
+            <option>글로벌리서치팀</option><option>디지털자산리서치팀</option>
+          </select></div>
+      </div>
+      <div class="slbl"><span class="sn sn-b">2</span>파일 업로드</div>
+      <div class="ic">
+        <div class="fr"><label>🎙 녹음 파일 (Daglo 전사)</label></div>
+        <div class="uslot"><input type="file" accept="audio/*" onchange="addFile(event,'audio')"/>
+          <h4>음성 파일 업로드</h4><p>mp3 · m4a · wav</p></div>
+        <div class="fpwrap" id="audio-list"></div>
+        <div class="fr" style="margin-top:.6rem"><label>📄 발표 리포트 PDF</label></div>
+        <div class="uslot"><input type="file" accept=".pdf" onchange="addFile(event,'pdf')"/>
+          <h4>PDF 리포트 업로드</h4><p>발표 자료</p></div>
+        <div class="fpwrap" id="pdf-list"></div>
+      </div>
+      <div class="slbl"><span class="sn sn-g">3</span>요약 생성 · 배포</div>
+      <div class="ic">
+        <button class="run-btn" id="run-btn" onclick="runProcess()">Daglo 전사 → 요약 생성 → WM 배포</button>
+        <div class="prog-wrap" id="prog-wrap">
+          <div class="prog-lbl" id="prog-lbl">처리 중...</div>
+          <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+        <div class="run-msg" id="run-msg"></div>
+      </div>
+    </div>
+
+    <!-- API 설정 탭 -->
+    <div class="tpane" id="tab-api">
+      <div class="slbl"><span class="sn sn-b">1</span>Daglo API</div>
+      <div class="ic">
+        <div class="fr"><label>Daglo API 엔드포인트</label>
+          <input type="text" id="daglo-url" placeholder="https://api.daglo.ai"/></div>
+        <div class="api-row">
+          <div class="fr"><label>Daglo API Key</label>
+            <input type="password" id="daglo-key" placeholder="daglo_xxxxxxxxxxxxxxxx"/></div>
+          <button class="test-btn" id="daglo-test" onclick="testApi('daglo')">연결 테스트</button>
+        </div>
+        <div class="api-st">
+          <span class="adot dot-idle" id="daglo-dot"></span>
+          <span id="daglo-stxt" style="color:var(--muted)">미설정</span>
+        </div>
+        <div class="fr" style="margin-top:.75rem"><label>화자 수 (애널리스트 수)</label>
+          <input type="text" id="daglo-spk" placeholder="예) 4"/></div>
+      </div>
+      <div class="slbl"><span class="sn sn-o">2</span>Claude API</div>
+      <div class="ic">
+        <div class="api-row">
+          <div class="fr"><label>Anthropic API Key</label>
+            <input type="password" id="claude-key" placeholder="sk-ant-xxxxxxxxxx"/></div>
+          <button class="test-btn" id="claude-test" onclick="testApi('claude')">연결 테스트</button>
+        </div>
+        <div class="api-st">
+          <span class="adot dot-idle" id="claude-dot"></span>
+          <span id="claude-stxt" style="color:var(--muted)">미설정</span>
+        </div>
+        <div class="fr" style="margin-top:.75rem"><label>요약 프롬프트 커스터마이즈 (선택)</label>
+          <textarea id="prompt-custom" placeholder="예) 투자의견과 목표주가를 반드시 포함하고, 영업 활용 관점에서 핵심만 3불렛으로 요약하세요."></textarea></div>
+      </div>
+      <button class="save-btn" id="save-btn" onclick="saveSettings()">설정 저장</button>
+      <div class="save-msg" id="save-msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── 상태 ──
+const API = '';  // Railway 배포 후 'https://your-app.railway.app' 으로 변경
+let SESSION = { token: null, user: null, role: null };
+let TARGET_ROLE = null;
+const FILES = { pdf: null, audio: null };
+const AV_CLS = ['av-0','av-1','av-2','av-3','av-4'];
+const BD_CLS = ['bd-0','bd-1','bd-2'];
+
+// ── 유틸 ──
+const $ = id => document.getElementById(id);
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}년 ${String(d.getMonth()+1).padStart(2,'0')}월 ${String(d.getDate()).padStart(2,'0')}일`;
+}
+async function api(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) };
+  if (SESSION.token) headers['Authorization'] = `Bearer ${SESSION.token}`;
+  const res = await fetch(API + path, { ...opts, headers });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.detail || res.statusText);
+  return json;
+}
+
+// ── 페이지 전환 ──
+const PAGES = ['landing','wm','admin'];
+function goto(id) {
+  PAGES.forEach(p => $(p).classList.remove('active'));
+  $(id).classList.add('active');
+  if (id === 'wm') loadBriefing();
+  if (id === 'admin') loadSettings();
+}
+
+// ── 로그인 ──
+function openLogin(role) {
+  TARGET_ROLE = role;
+  const isWM = role === 'wm';
+  $('lm-title').textContent = isWM ? 'WM · Wholesale 로그인' : '리서치 관리자 로그인';
+  $('lm-tag').innerHTML = `<div class="lrole-tag ${isWM?'lt-wm':'lt-admin'}">${isWM?'📊 WM · Wholesale':'🔧 리서치 관리자'}</div>`;
+  $('lm-btn').className = 'lbtn ' + (isWM ? 'lbtn-o' : 'lbtn-b');
+  $('lm-id').value = ''; $('lm-pw').value = '';
+  $('lm-err').className = 'lerr'; $('lm-err').textContent = '';
+  $('lmodal').classList.add('open');
+  setTimeout(() => $('lm-id').focus(), 100);
+}
+function closeLogin() { $('lmodal').classList.remove('open'); }
+
+async function doLogin() {
+  const btn = $('lm-btn');
+  btn.disabled = true; btn.textContent = '로그인 중...';
+  try {
+    const data = await api('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: TARGET_ROLE, user_id: $('lm-id').value.trim(), password: $('lm-pw').value }),
+    });
+    SESSION = { token: data.token, user: data.user, role: TARGET_ROLE };
+    closeLogin();
+    if (TARGET_ROLE === 'wm') {
+      $('wm-ubar').textContent = data.user.name + ' · ' + data.user.dept;
+    } else {
+      $('adm-ubar').textContent = data.user.name + ' · ' + data.user.dept;
+    }
+    goto(TARGET_ROLE);
+  } catch (e) {
+    $('lm-err').textContent = e.message;
+    $('lm-err').classList.add('show');
+    $('lm-pw').value = '';
+  } finally {
+    btn.disabled = false; btn.textContent = '로그인';
+  }
+}
+
+async function doLogout() {
+  try { await api('/api/auth/logout', { method: 'POST' }); } catch {}
+  SESSION = { token: null, user: null, role: null };
+  goto('landing');
+}
+
+// ── WM: 브리핑 로드 ──
+async function loadBriefing() {
+  $('wm-date').textContent = todayStr();
+  $('wm-cards').innerHTML = '<div style="text-align:center;padding:2rem;color:var(--muted);font-size:.85rem">불러오는 중...</div>';
+  try {
+    const data = await api('/api/briefing');
+    renderBriefing(data);
+  } catch (e) {
+    $('wm-cards').innerHTML = `<div class="no-data-box"><div class="nd-icon">⚠️</div><div class="nd-title">오류</div><p class="nd-desc">${e.message}</p></div>`;
+  }
+}
+
+function renderBriefing(data) {
+  const wrap = $('wm-cards');
+  if (!data.published) {
+    wrap.innerHTML = `
+      <div class="no-data-box">
+        <div class="nd-icon">📭</div>
+        <div class="nd-title">아직 오늘 자료가 준비되지 않았습니다</div>
+        <p class="nd-desc">리서치센터 관리자가 오늘 모닝미팅 녹음본과 리포트를 업로드한 후 요약이 배포됩니다.</p>
+        <span class="nd-badge">업로드 전</span>
+      </div>`;
+    return;
+  }
+  const analysts = data.data.analysts || [];
+  wrap.innerHTML = '';
+  analysts.forEach((a, idx) => {
+    const bullets = (a.bullets || []).map((b, bi) =>
+      `<li><span class="bdot ${BD_CLS[bi]}">${bi+1}</span><span>${b}</span></li>`).join('');
+    const topics = (a.topics || []).map(t => `<span class="ttag">${t}</span>`).join('');
+    const initials = (a.name || '?').substring(0, 2);
+    const card = document.createElement('div');
+    card.className = 'analyst-card';
+    card.innerHTML = `
+      <div class="ac-hdr" onclick="toggleCard(this)">
+        <div class="ac-av ${AV_CLS[idx % AV_CLS.length]}">${initials}</div>
+        <div class="ac-name"><h3>${a.name}</h3><p>${a.dept || ''}</p></div>
+        <span class="ac-tog">›</span>
+      </div>
+      <div class="ac-body open">
+        <ul class="blist">${bullets}</ul>
+        <div class="ac-foot">${topics}</div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+}
+
+function toggleCard(hdr) {
+  const body = hdr.nextElementSibling;
+  const tog = hdr.querySelector('.ac-tog');
+  body.classList.toggle('open');
+  tog.style.transform = body.classList.contains('open') ? 'rotate(90deg)' : '';
+}
+
+// ── ADMIN: 설정 로드 ──
+async function loadSettings() {
+  try {
+    const s = await api('/api/settings');
+    $('daglo-url').value = s.daglo_url || '';
+    $('daglo-key').value = s.daglo_key || '';
+    $('daglo-spk').value = s.daglo_speakers || 4;
+    $('claude-key').value = s.claude_key || '';
+    $('prompt-custom').value = s.prompt_custom || '';
+  } catch {}
+}
+
+// ── ADMIN 탭 전환 ──
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tpane').forEach(p => p.classList.remove('active'));
+  $(tabId).classList.add('active');
+}
+
+// ── 파일 업로드 ──
+function addFile(e, type) {
+  const f = e.target.files[0]; if (!f) return;
+  FILES[type] = f;
+  const el = $(type + '-list');
+  el.innerHTML = `
+    <div class="fp">
+      <div class="fp-ic ${type==='pdf'?'fp-pdf':'fp-au'}">${type==='pdf'?'📄':'🎵'}</div>
+      <span class="fp-nm">${f.name}</span>
+      <span class="fp-sz">${(f.size/1024/1024).toFixed(1)}MB</span>
+      <button class="fp-del" onclick="removeFile('${type}')">✕</button>
+    </div>`;
+}
+function removeFile(type) { FILES[type] = null; $(type + '-list').innerHTML = ''; }
+
+// ── API 테스트 ──
+async function testApi(which) {
+  const btn = $(which + '-test');
+  const dot = $(which + '-dot');
+  const txt = $(which + '-stxt');
+  btn.disabled = true; btn.textContent = '테스트 중...';
+  txt.textContent = '확인 중...'; txt.style.color = 'var(--muted)';
+  dot.className = 'adot dot-idle';
+  try {
+    const r = await api(`/api/settings/test/${which}`, { method: 'POST' });
+    dot.className = 'adot ' + (r.ok ? 'dot-ok' : 'dot-fail');
+    txt.textContent = r.message;
+    txt.style.color = r.ok ? 'var(--green)' : 'var(--red)';
+  } catch (e) {
+    dot.className = 'adot dot-fail'; txt.textContent = e.message; txt.style.color = 'var(--red)';
+  } finally {
+    btn.disabled = false; btn.textContent = '연결 테스트';
+  }
+}
+
+// ── 설정 저장 ──
+async function saveSettings() {
+  const btn = $('save-btn'); const msg = $('save-msg');
+  btn.disabled = true; btn.textContent = '저장 중...';
+  msg.className = 'save-msg';
+  try {
+    await api('/api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        daglo_url:      $('daglo-url').value.trim(),
+        daglo_key:      $('daglo-key').value.trim(),
+        daglo_speakers: parseInt($('daglo-spk').value) || 4,
+        claude_key:     $('claude-key').value.trim(),
+        prompt_custom:  $('prompt-custom').value.trim(),
+      }),
+    });
+    msg.textContent = '✓ API 설정이 저장되었습니다.';
+    msg.className = 'save-msg ok';
+  } catch (e) {
+    msg.textContent = '저장 실패: ' + e.message;
+    msg.className = 'save-msg err';
+  } finally {
+    btn.disabled = false; btn.textContent = '설정 저장';
+  }
+}
+
+// ── 처리 실행 ──
+const PROC_STEPS = [
+  { label: 'Daglo API로 녹음 전사 요청 중...', pct: 20 },
+  { label: '화자 분리 · 애널리스트 발언 구분 중...', pct: 40 },
+  { label: 'PDF 리포트 파싱 중...', pct: 60 },
+  { label: 'Claude API로 핵심 3불렛 요약 생성 중...', pct: 80 },
+  { label: 'WM · Wholesale 화면 배포 중...', pct: 95 },
+];
+
+async function runProcess() {
+  const btn = $('run-btn');
+  const wrap = $('prog-wrap');
+  const fill = $('prog-fill');
+  const lbl  = $('prog-lbl');
+  const msg  = $('run-msg');
+
+  if (!FILES.audio && !FILES.pdf) {
+    msg.textContent = '녹음 파일 또는 PDF 중 하나를 업로드해 주세요.';
+    msg.className = 'run-msg err'; return;
+  }
+
+  btn.disabled = true; wrap.classList.add('show'); msg.className = 'run-msg';
+
+  let stepIdx = 0;
+  const stepTimer = setInterval(() => {
+    if (stepIdx < PROC_STEPS.length) {
+      lbl.textContent = PROC_STEPS[stepIdx].label;
+      fill.style.width = PROC_STEPS[stepIdx].pct + '%';
+      stepIdx++;
+    }
+  }, 1200);
+
+  try {
+    const fd = new FormData();
+    fd.append('meeting_title', $('a-title').value);
+    fd.append('department',    $('a-dept').value);
+    if (FILES.audio) fd.append('audio', FILES.audio);
+    if (FILES.pdf)   fd.append('pdf',   FILES.pdf);
+
+    const result = await api('/api/process', { method: 'POST', body: fd });
+
+    clearInterval(stepTimer);
+    fill.style.width = '100%';
+    lbl.textContent = '완료!';
+    setTimeout(() => {
+      wrap.classList.remove('show');
+      fill.style.width = '0%';
+      btn.disabled = false;
+      msg.textContent = `✓ ${result.message}`;
+      msg.className = 'run-msg ok';
+    }, 600);
+  } catch (e) {
+    clearInterval(stepTimer);
+    wrap.classList.remove('show');
+    fill.style.width = '0%';
+    btn.disabled = false;
+    msg.textContent = '처리 실패: ' + e.message;
+    msg.className = 'run-msg err';
+  }
+}
+</script>
+</body>
+</html>
